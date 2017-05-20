@@ -26,6 +26,28 @@ See: [Subtrees in a Nutshell](#subtrees-in-a-nutshell)
 
 As far as I can tell, I would need to have a local copy of the full Material Design Lite repo, then re-split and push the split branch onto a local version of this repository. Finally, push from that repository to Github.
 
+### Procedure
+
+#### With local "split" branch
+
+In this case, we want to do another "git subtree split" with our "split", but using the "onto" option to specify we are trying to continue where we left off.
+
+``` bash
+# In the material-design-lite repo
+git subtree split --prefix=src --onto split
+git push ../material-design-lite-src.git/ split:master
+git --git-dir ../material-design-lite-src.git/ push -u origin master
+```
+
+#### Without Local "split" branch
+
+``` bash
+# In the material-design-lite repo, cloned if needed, given that you have a copy of this repo at ../material-design-lite-src.git and it's origin is pointed at Github
+git subtree split --prefix=src -b split
+git push ../material-design-lite-src.git/ split:master
+git --git-dir ../material-design-lite-src.git/ push -u origin master
+```
+
 ### Questions / Thoughts
 
 * Could I push onto this repository directly from the "split" branch?  
