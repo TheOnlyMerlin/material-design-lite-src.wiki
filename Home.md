@@ -24,7 +24,14 @@ See: [Subtrees in a Nutshell](#subtrees-in-a-nutshell)
 
 ## Update this repo
 
-...@todo
+As far as I can tell, I would need to have a local copy of the full Material Design Lite repo, then re-split and push the split branch onto a local version of this repository. Finally, push from that repository to Github.
+
+### Questions / Thoughts
+
+* Could I push onto this repository directly from the "split" branch?  
+    * If this is possible, then I could remove the need for a local copy of *this* repo. 
+* Could I somehow make the "subtree split" command use the google repo, and put the resulting split into a local branch?  (ie onto "master") 
+    * If this was possible, then I could remove the need for a local "material design lite" repo.
 
 ## Include this repo in your project
 
