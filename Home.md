@@ -1,5 +1,3 @@
-[toc]
-
 # Welcome
 
 This is a mirror of the contents of the /src folder in the Material Design Lite (https://github.com/google/material-design-lite) repository.
