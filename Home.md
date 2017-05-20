@@ -20,6 +20,8 @@ Should be periodically synced with the base repository.
 
 ## Include this repo in your project
 
+Note: You cannot add a new subtree if there are any changes in the current working directory. So make sure to commit any changes before doing this.
+
 ...@todo
 
 ## Update this repo in your project
