@@ -121,6 +121,28 @@ This lets you keep another project in it's entirety in your project, while allow
 * Recommend not mixing commits across trees. In other words, when you make a commit all the files should be either in your main project, or in a single subtree. This should be a logical separation for purely organizational reasons, but also prevents any oddities if the subtree is later removed from the project.
     * On a related note: I like to prefix my commit messages with the name of the subtree. But make sure the commit prefixes wouldn't look awkward in a pull request to the original repository later.
 
+# Archive
+
+## How I did this in the first place
+
+_See: [Using Git subtrees to split a repository](https://lostechies.com/johnteague/2014/04/04/using-git-subtrees-to-split-a-repository/) by John Teague on https://lostechies.com_
+
+### Reconstructed Verbatim commands
+
+These are the commands I ran to get this repository made in the first place.
+
+``` bash
+git clone https://github.com/google/material-design-lite.git
+cd material-design-lite/
+git subtree split --prefix=src -b split
+mkdir ../material-design-lite-src.git
+git --git-dir ../material-design-lite-src.git/ init --bare
+git --git-dir ../material-design-lite-src.git/ remote add origin https://github.com/TheOnlyMerlin/material-design-lite-src.git
+git push ../material-design-lite-src.git/ split:master
+git --git-dir ../material-design-lite-src.git/ push -u origin master
+```
+
+
 # About This Wiki
 
 ``` bash
