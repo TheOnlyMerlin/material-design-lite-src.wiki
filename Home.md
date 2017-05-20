@@ -16,11 +16,47 @@ Should be periodically synced with the base repository.
 * Material Design Lite Main Page - https://getmdl.io/
 * SASS Main Page - http://sass-lang.com/
 
-# How To...
+# For Users
 
-## Work with Subtrees in General
+## Include this repo in your project
+
+...@todo
+
+## Update this repo in your project
+
+...@todo
+
+## Remove the Subtree from your project (with history)
+
+...@todo
+
+## Remove the Subtree from your project (erase from history)
+
+This will be mainly handy when you bring in a subtree temporarily for private modifications from a shared repository so you don't clutter their history with you adding and then later removing a subtree.
+
+...@todo
+
+## Protips
+
+* [SourceTree by Atlassian](https://www.sourcetreeapp.com/) has built in support for subtrees, and can be convenient. 
+* Recommend not mixing commits across trees. In other words, when you make a commit all the files should be either in your main project, or in a single subtree. This should be a logical separation for purely organizational reasons, but also prevents any oddities if the subtree is later removed from the project.
+    * On a related note: I like to prefix my commit messages with the name of the subtree. But make sure the commit prefixes wouldn't look awkward in a pull request to the original repository later.
+
+
+# General (Users and Contributors)
+## How to Work with Subtrees in General
 
 See: [Subtrees in a Nutshell](#subtrees-in-a-nutshell)
+
+## Why use Subtrees?
+
+This lets you keep another project in it's entirety in your project, while allowing you to:
+
+1. Edit your local copy, keeping track of subtree-specific commits
+2. Merge in changes in the remote so your project doesn't have to stagnate
+3. Eventually do a pull request back to the original repository if desired
+
+# For Contributors
 
 ## Update this repo
 
@@ -54,24 +90,6 @@ git --git-dir ../material-design-lite-src.git/ push -u origin master
     * If this is possible, then I could remove the need for a local copy of *this* repo. 
 * Could I somehow make the "subtree split" command use the google repo, and put the resulting split into a local branch?  (ie onto "master") 
     * If this was possible, then I could remove the need for a local "material design lite" repo.
-
-## Include this repo in your project
-
-...@todo
-
-## Update this repo in your project
-
-...@todo
-
-## Remove the Subtree from your project (with history)
-
-...@todo
-
-## Remove the Subtree from your project (erase from history)
-
-This will be mainly handy when you bring in a subtree temporarily for private modifications from a shared repository so you don't clutter their history with you adding and then later removing a subtree.
-
-...@todo
 
 # Subtrees in a Nutshell
 
@@ -132,23 +150,9 @@ options for 'add', 'merge', and 'pull'
     --squash              merge subtree changes as a single commit
 ```
 
-## Why?
-
-This lets you keep another project in it's entirety in your project, while allowing you to:
-
-1. Edit your local copy, keeping track of subtree-specific commits
-2. Merge in changes in the remote so your project doesn't have to stagnate
-3. Eventually do a pull request back to the original repository if desired
-
 ## Quick Notes
 
 * As far as I can tell, you can't specify a particular subfolder for the remote for a subtree, hence why this repository exists.
-
-### Protips
-
-* [SourceTree by Atlassian](https://www.sourcetreeapp.com/) has built in support for subtrees, and can be convenient. 
-* Recommend not mixing commits across trees. In other words, when you make a commit all the files should be either in your main project, or in a single subtree. This should be a logical separation for purely organizational reasons, but also prevents any oddities if the subtree is later removed from the project.
-    * On a related note: I like to prefix my commit messages with the name of the subtree. But make sure the commit prefixes wouldn't look awkward in a pull request to the original repository later.
 
 # Archive
 
@@ -170,7 +174,6 @@ git --git-dir ../material-design-lite-src.git/ remote add origin https://github.
 git push ../material-design-lite-src.git/ split:master
 git --git-dir ../material-design-lite-src.git/ push -u origin master
 ```
-
 
 # About This Wiki
 
